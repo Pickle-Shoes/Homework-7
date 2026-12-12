@@ -66,11 +66,24 @@ void Dijkstra(int start, int target, const vector<City>& city_list){
         return;
     }
 
-    cout << "shortest path from " << start << " to " << target << " : "<< endl;
     vector<int> path;
-    for(int)
+    for(int curr = target; curr != -1; curr = parent[curr]) //goes until it reaches the start
+    {
 
+        path.push_back(curr);
+    }
+    reverse(path.begin(), path.end()); //rebuild the path using the parent
+    
+    cout << "shortest path from " << start << " to " << target << endl;
+    cout << "path: ";
+    for(int i = 0 ; i < path.size(); i++)
+    {
+        cout << path[i] << (i + 1 < path.size() ? " -> ": "\n");    
+    }
+    int total_Distance = dist[target]; //holds the total shortest value need to reach this spot
 
+    cout << "total distance: " << total_Distance << endl;
+    return;
 }
 
 int main(int argc, char* argv[]){
